@@ -565,6 +565,14 @@
     .ix-g .ix-t:hover .ix-c,.ix-g .ix-t.on .ix-c{animation:ix3 var(--t,10s) ease-in-out var(--d,0s) infinite alternate;transform:none}
     .ix-list a:hover,.ix-list a.on{opacity:.55;transform:none;color:#f4f4f2}
     .ix-g{transform:none}
+    /* 회전 중 카드 겹침 오류 방지: 카드마다 원근을 따로 주고, 두께는 그림자로 표현 */
+    .ix-g,.ix-t,.ix-c{transform-style:flat}
+    .ix-g{perspective:none}
+    .ix-t{perspective:900px;isolation:isolate}
+    .ix-t::after{transform:none;z-index:-1}
+    .ix-c{box-shadow:3px 4px 0 #2a2a2a,6px 8px 0 #171717,0 30px 60px rgba(0,0,0,.6);backface-visibility:hidden}
+    .ix-c::before,.ix-c::after{display:none}
+    .ix-t img,.ix-c i{transform:none}
   
     /* 인트로 패널 */
     .project-intro.mx-wrap{padding:8px 0 clamp(28px,4vw,56px);background:#e9e9e7}
@@ -623,17 +631,6 @@
     <section class="project-intro mx-wrap">
       <div class="mx">
         <div class="mx-row">
-          <div class="mx-pn pad mx-split">
-            <div class="mx-k">About MUSINSA</div>
-            <p class="mx-h">무신사는 패션 브랜드가 입점해 판매하는<br>국내 온라인 패션 플랫폼입니다.</p>
-          </div>
-        </div>
-        <div class="mx-row c3">
-          <div class="mx-pn k pad mx-stat"><span class="mx-k">시작</span><div><b>2001</b><p>'무진장 신발 사진이 많은 곳'이라는 신발 커뮤니티에서 시작했습니다.</p></div></div>
-          <div class="mx-pn g pad mx-stat"><span class="mx-k">확장</span><div><b>Magazine<br>· Store</b><p>이후 매거진과 스토어를 더해, 콘텐츠를 보다가 바로 구매하는 플랫폼이 됐습니다.</p></div></div>
-          <div class="mx-pn w pad mx-stat"><span class="mx-k">이 작업</span><div><b>기획전</b><p>입점 브랜드는 시즌 발매나 프로모션 때 기획전 페이지를 열어, 컬렉션과 혜택을 한 화면에서 소개합니다.</p></div></div>
-        </div>
-        <div class="mx-row">
           <div class="mx-pn pad mx-split2">
             <h1 class="project-title mx-title">브랜드의 결을 담은<br><span class="accent">15개의</span> 기획전</h1>
             <div class="mx-desc">
@@ -644,7 +641,7 @@
           </div>
         </div>
         <div class="mx-row c4">
-          <div class="mx-pn pad mx-meta"><span class="mx-k">Year</span><b>2023</b></div>
+          <div class="mx-pn pad mx-meta"><span class="mx-k">Year</span><b>2022</b></div>
           <div class="mx-pn pad mx-meta"><span class="mx-k">Category</span><b>Editorial · Campaign</b></div>
           <div class="mx-pn pad mx-meta"><span class="mx-k">Company</span><b>Furthr Agency</b></div>
           <div class="mx-pn pad mx-meta"><span class="mx-k">Role</span><b>Graphic Designer</b></div>
@@ -958,5 +955,22 @@
   <script>
   (function(){document.documentElement.classList.add('js-mx');var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});document.querySelectorAll('.mx-pn').forEach(function(el){io.observe(el)})})();
   </script>
+<script id="fh-fit">
+/* 기획전 박스 높이를 실제 이미지 너비(스크롤바 제외) 기준으로 맞춤 — 다음 구간이 비치지 않게 */
+(function(){
+  function fit(){
+    var fs=document.querySelectorAll('.frame');
+    for(var k=0;k<fs.length;k++){
+      var f=fs[k], i=f.querySelector('.frame-scroll img'); if(!i||!i.id) continue;
+      var w=i.offsetWidth; if(!w) continue;
+      var fh=parseFloat(getComputedStyle(f).getPropertyValue('--fh'))||1811;
+      f.style.aspectRatio='auto'; f.style.height=Math.floor(w*fh/1080)+'px';
+    }
+  }
+  var t; function later(){clearTimeout(t);t=setTimeout(fit,60)}
+  document.addEventListener('DOMContentLoaded',fit); window.addEventListener('load',fit); window.addEventListener('resize',later);
+  document.querySelectorAll('.frame-scroll img').forEach(function(i){ if(!i.complete) i.addEventListener('load',later); });
+})();
+</script>
 </body>
 </html>
