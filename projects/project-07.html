@@ -1048,6 +1048,23 @@
 @media (max-width:1100px){.sdots{display:none}}
 @media (prefers-reduced-motion:reduce){.d3{opacity:1;transform:none;transition:none}.sd h2 em{transition:none}}
 </style>
+<style id="deck3ct">
+.ct9{background:#0f1a10;color:#f2f4f1;padding:clamp(72px,9vw,128px) 0}
+.ct9-in{max-width:1440px;margin:0 auto;padding:0 clamp(20px,4vw,60px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:end}
+.ct9-k{font-size:13px;color:#73e573;letter-spacing:.08em;margin-bottom:16px}
+.ct9 h2{font-size:clamp(28px,3.2vw,48px);line-height:1.3;font-weight:800;letter-spacing:-.03em;word-break:keep-all}
+.ct9 p.ct9-s{margin-top:16px;color:#a9b1aa;font-size:15px;line-height:1.7}
+.ct9-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ct9-mail{display:inline-flex;align-items:center;gap:12px;border:1px solid #3d4a3e;background:#162317;color:#fff;font-size:clamp(15px,1.3vw,18px);font-weight:600;padding:14px 16px 14px 20px;border-radius:999px;cursor:pointer;transition:border-color .2s,background .2s,transform .2s}
+.ct9-mail i{font-style:normal;font-size:12px;font-weight:600;color:#0f1a10;background:#73e573;border-radius:999px;padding:5px 11px;transition:background .2s}
+.ct9-mail:hover{border-color:#73e573;transform:translateY(-2px)}
+.ct9-mail.ok i{background:#fff}
+.ct9-go{color:#c9d1ca;font-size:14px;padding:14px 8px;border-bottom:1px solid transparent}
+.ct9-go:hover{color:#73e573}
+.ct9-toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:#111;color:#fff;font-size:13.5px;padding:11px 18px;border-radius:999px;box-shadow:0 12px 30px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:999}
+.ct9-toast.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:900px){.ct9-in{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 
@@ -1073,6 +1090,7 @@
 <section class="sd full web "><div class="sd-in"><div><p class="sd-eb"><span class="wb">WEB</span>결과</p><h2>새 화면을 만드는 일이, 규칙을 조립하는 일이 되었습니다</h2><p class=sd-p>결과는 화면이 아니라 화면이 만들어지는 방식의 변화입니다. 제작 흐름에서 사람의 판단 단계가 규칙으로 대체됐고(위), 성과는 실제로 배포된 것과 아직 확인하지 못한 것으로 나눕니다(아래).</p><div class="dk  oldwrap inl"><div class="wrap"><div style="margin-top:clamp(32px,4vw,50px)"><div class="dk-card  reveal"><p class="dk-cap">AS-IS</p><div class="dk-flow"><span>새 화면 요청</span><i>›</i><span class="bad">디자이너가 기준 새로 정의</span><i>›</i><span class="bad">PL 설득·확인</span><i>›</i><span class="bad">개발 구현 기준 재확인</span><i>›</i><span>QA 반복</span></div><p class="dk-cap c-g" style="margin-top:22px">TO-BE</p><div class="dk-flow"><span>새 화면 요청</span><i>›</i><span class="ok">컴포넌트 선택·규칙 적용</span><i>›</i><span class="ok">개발 명세 기준 구현</span><i>›</i><span>배포</span><i>›</i><span>QA 반복</span></div><p class="dk-note" style="margin-top:22px">기준 정의·설득·재확인 단계가 사라져, 논의는 '어느 쪽이 예쁜가'가 아니라 '규칙에 맞는가'로 바뀌었습니다.</p></div></div><div class="dk-vs" style="margin-top:clamp(28px,3.4vw,44px)"><div class="reveal"><p class="dk-dot">검증된 것 — 실제 산출물·프로세스 변화</p><div class="dk-chk"><p>공통 컴포넌트를 <em>Anatomy·States·Usage</em>로 문서화, 개발사와 명세 합의</p><p><em>Foundation</em> 정의 — 새 화면도 같은 규칙으로 제작</p><p>촬영 가이드 14p 개발사 이관, <em>수기 검수 없는 흐름 제안 → 채택</em></p><p>퇴사 후 앱 업데이트 화면에서도 같은 규칙이 유지되는 것을 확인</p></div></div><div class="reveal"><p class="dk-dot y">아직 검증 못한 것 — 배포 전 측정 설계 부재</p><div class="dk-chk y"><p>컴포넌트 재사용률 — 정량 미측정</p><p>신규 화면 제작 시간 변화 — baseline 부재로 전후 비교 불가</p><p>QA 수정·개발 문의 감소량 — 확인하지 못함</p><p>→ 다음 프로젝트에서 배포 전 이벤트로 설계 (회고 참조)</p></div></div></div>
     </div></div></div></div></section>
 <section class="sd full"><div class="sd-in"><div><p class="sd-eb">회고 · 웹에서만</p><h2>끝났지만, <em>끝나지 않은 것들</em></h2><div class="rt9"><div class="rt9-row"><div><span class="lb">가장 큰 배움</span><b>문제의 단위가<br>화면에서 규칙으로 바뀌었습니다.</b></div><div><span class="lb m">이후로는</span><p>처음에는 흐트러진 화면을 다시 그리는 일이라고 생각했습니다. 하지만 화면이 하나 늘 때마다 기준을 새로 설득하는 게 진짜 문제였습니다. 화면을 고치기 전에, 같은 품질이 반복되는 규칙부터 설계하는 방식으로 문제를 정의하겠습니다.</p></div></div><div class="rt9-row"><div><span class="lb">아직 확인하지 못한 것</span><b>규칙이 실제로 재사용됐는지는<br>아직 모릅니다.</b></div><div><span class="lb m">다음에는</span><p>성공 기준을 ‘규칙을 완성해 문서로 남기는 것’으로 잡아, 컴포넌트 사용을 확인할 기록 방법을 정하지 않았습니다. 피그마 라이브러리 사용 현황과 개발 코드의 재사용 위치를 출시 전에 기록 방법으로 정해, 규칙이 실제로 쓰이는지 확인하겠습니다.</p></div></div><div class="rt9-row"><div><span class="lb">다시 한다면</span><b>배포 시점을 분리해<br>기여를 나눴어야 했습니다.</b></div><div><span class="lb m">다음에는</span><p>규칙 도입 시기가 다른 개편과 겹쳐, 화면 품질의 변화가 이 규칙 덕분인지 분리할 수 없었습니다. 규칙 배포 시점을 분리하고, 어떤 규칙이 실제로 쓰이는지 나눠 검증하겠습니다.<small>이 규칙이 사람이 아니라 운영 안에 남았는지는, 퇴사 후 앱 업데이트 화면에서 같은 규칙이 유지되는지로 확인했습니다.</small></p></div></div></div></div></div></section>
+<section class="ct9" aria-label="연락하기"><div class="ct9-in"><div><p class="ct9-k">Contact</p><h2>이 프로젝트에 대해 더 이야기 나누고 싶다면,<br>편하게 메일 주세요.</h2><p class="ct9-s">숫자 뒤의 기록과 화면을 만든 과정까지 자세히 말씀드릴 수 있습니다.</p></div><div class="ct9-row"><button type="button" class="ct9-mail" data-copy="eukee.kr@gmail.com" aria-label="메일 주소 eukee.kr@gmail.com 복사"><span>eukee.kr@gmail.com</span><i>복사</i></button><a class="ct9-go" href="mailto:eukee.kr@gmail.com">메일 쓰기 →</a></div></div></section>
 
   <!-- ===== 다음 프로젝트 ===== -->
   <section class="nextproj">
@@ -1325,6 +1343,13 @@ var ss=[].slice.call(document.querySelectorAll('main > .sc, main > .sd'));if(ss.
 ss.forEach(function(s,i){var b=document.createElement('button');var lab=i===0?'표지':((s.querySelector('.sd-eb')||{}).textContent||'').replace('WEB','').trim();b.innerHTML='<span>'+lab+'</span>';b.setAttribute('aria-label',lab);b.addEventListener('click',function(){s.scrollIntoView({behavior:R?'auto':'smooth'})});nv.appendChild(b)});document.body.appendChild(nv);var bs=nv.children;
 var vo=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var k=ss.indexOf(e.target);[].forEach.call(bs,function(b,j){b.classList.toggle('on',j===k)});nv.classList.toggle('dk-on',e.target.classList.contains('dark'))}})},{rootMargin:'-45% 0px -50% 0px'});ss.forEach(function(s){vo.observe(s)})}
 })();
+</script>
+<script id="deck3ctjs">
+(function(){var b=document.querySelector('.ct9-mail');if(!b)return;var t=document.createElement('div');t.className='ct9-toast';t.setAttribute('role','status');document.body.appendChild(t);var tm;
+function show(m){t.textContent=m;t.classList.add('on');clearTimeout(tm);tm=setTimeout(function(){t.classList.remove('on')},1800)}
+b.addEventListener('click',function(){var v=b.dataset.copy;var done=function(){b.classList.add('ok');b.querySelector('i').textContent='복사됨';show('메일 주소를 복사했어요');setTimeout(function(){b.classList.remove('ok');b.querySelector('i').textContent='복사'},1800)};
+ if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(v).then(done,function(){fallback()})}else fallback();
+ function fallback(){var a=document.createElement('textarea');a.value=v;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){show(v)}a.remove()}})})();
 </script>
 </body>
 </html>
