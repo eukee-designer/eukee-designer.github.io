@@ -1169,8 +1169,8 @@
         <span class="sp-anchor" id="brand" aria-hidden="true"></span>
         <h2 class="sp-title reveal">Selected Projects</h2>
         <div class="filters reveal">
-          <button class="chip is-on" type="button" data-filter="all" aria-pressed="true">All <b>8</b></button>
-          <button class="chip" type="button" data-filter="uiux" aria-pressed="false">UI/UX <b>6</b></button>
+          <button class="chip is-on" type="button" data-filter="all" aria-pressed="true">All <b>7</b></button>
+          <button class="chip" type="button" data-filter="uiux" aria-pressed="false">UI/UX <b>5</b></button>
           <button class="chip" type="button" data-filter="brand" aria-pressed="false">Brand &amp; Print <b>2</b></button>
         </div>
         <div class="grid" id="workGrid">
@@ -2151,5 +2151,10 @@
     window.addEventListener('pageshow', function (e) { if (e.persisted) go(); });
   })();
   </script>
+<script id="chip-count">
+/* 필터 숫자를 실제 카드 수로 자동 계산 */
+(function(){function run(){var cs=document.querySelectorAll('a.card[data-cat]');document.querySelectorAll('.chip[data-filter]').forEach(function(b){var f=b.getAttribute('data-filter'),n=0;cs.forEach(function(c){if(f==='all'||c.getAttribute('data-cat')===f)n++});var el=b.querySelector('b');if(el)el.textContent=n;});}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();})();
+</script>
 </body>
 </html>
