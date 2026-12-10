@@ -257,7 +257,7 @@
       background: var(--bg);
       border-radius: 8px;
       overflow: hidden;
-      aspect-ratio: var(--cover-ratio);   /* 썸네일 노출 길이 통일 */
+      aspect-ratio: 1080 / var(--fh, 1811);   /* 첫 장(커버)까지만 보이게: 원본 1080px 기준 커버 높이 */
       box-shadow: 0 1px 3px rgba(0,0,0,.08), 0 14px 36px rgba(0,0,0,.09);
     }
     .frame-scroll {
@@ -690,7 +690,7 @@
         </div>
 
         <div class="reveal">
-          <div class="frame">
+          <div class="frame" style="--fh:1738">
             <div class="frame-scroll">
               <img id="f-featured-01" src="images/musinsa/featured-01.jpg" alt="아이러니포르노 22 F/W">
             </div>
@@ -787,7 +787,7 @@
 
       <div class="frame-grid">
         <div class="reveal">
-          <div class="frame"><div class="frame-scroll"><img id="f-mahagrid" src="images/musinsa/mahagrid.jpg" alt="마하그리드 패밀리세일"></div></div>
+          <div class="frame" style="--fh:1804"><div class="frame-scroll"><img id="f-mahagrid" src="images/musinsa/mahagrid.jpg" alt="마하그리드 패밀리세일"></div></div>
           <div class="frame-caption"><span class="name">마하그리드</span><span class="kind">Family Sale</span></div>
           <span class="frame-hint"><span class="arrow-down">↓</span> 스크롤해 전체 보기</span>
         </div>
@@ -805,7 +805,7 @@
         </div>
 
         <div class="reveal">
-          <div class="frame"><div class="frame-scroll"><img id="f-tommy" src="images/musinsa/tommy.jpg" alt="타미진스"></div></div>
+          <div class="frame" style="--fh:1797"><div class="frame-scroll"><img id="f-tommy" src="images/musinsa/tommy.jpg" alt="타미진스"></div></div>
           <div class="frame-caption"><span class="name">타미진스</span><span class="kind">Promotion</span></div>
           <span class="frame-hint"><span class="arrow-down">↓</span> 스크롤해 전체 보기</span>
         </div>
