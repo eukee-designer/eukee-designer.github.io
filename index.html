@@ -1176,7 +1176,7 @@
         <div class="grid" id="workGrid">
           <a href="projects/project-01.html" class="card reveal" data-cat="uiux">
             <div class="card-image">
-              <img src="projects/images/doosil-search/card-cover-v2.jpg" alt="부분시공 탐색 정보 보강">
+              <img src="projects/images/cards/card-partial.webp" alt="부분시공 탐색 정보 보강">
             </div>
             <div class="card-meta">
               <span class="card-text">
@@ -1198,7 +1198,7 @@
           </a>
           <a href="projects/project-02.html" class="card reveal" data-cat="uiux">
             <div class="card-image">
-              <img src="projects/images/deck2/card-home.jpg" alt="홈화면 관여도별 개편">
+              <img src="projects/images/cards/card-home.webp" alt="홈화면 관여도별 개편">
             </div>
             <div class="card-meta">
               <span class="card-text">
@@ -1220,7 +1220,7 @@
 
           <a href="projects/project-03.html" class="card reveal" data-cat="uiux">
             <div class="card-image">
-              <img src="projects/images/deck2/card-mbti.jpg" alt="MBTI 브랜드 캠페인">
+              <img src="projects/images/cards/card-mbti.webp" alt="MBTI 브랜드 캠페인">
             </div>
             <div class="card-meta">
               <span class="card-text">
@@ -1242,7 +1242,7 @@
 
           <a href="projects/project-04.html" class="card reveal" data-cat="uiux">
             <div class="card-image">
-              <img src="projects/images/deck2/card-layout.jpg" alt="컴포넌트·레이아웃 시스템 재설계">
+              <img src="projects/images/cards/card-layout.webp" alt="컴포넌트·레이아웃 시스템 재설계">
             </div>
             <div class="card-meta">
               <span class="card-text">
@@ -1371,7 +1371,7 @@
         <div class="footer-contact">
           <div class="label">Social</div>
           <a href="#">Instagram</a>
-          <a href="#">LinkedIn</a>
+          
         </div>
       </div>
       <div class="keyring" id="keyring" aria-label="Eukee 키링">
@@ -1387,7 +1387,6 @@
             <rect x="22" y="63" width="10" height="5" fill="#70757c"/>
             <circle cx="27" cy="78" r="11" fill="none" stroke="url(#krm)" stroke-width="4.2"/>
           </svg>
-          <div class="kr-arm" data-len="1.25" data-damp="0.9" data-rest="-30" data-link="34"><i class="kr-link"></i><div class="kr-charm kr-orca"><s></s><i></i><u></u></div></div>
           <div class="kr-arm" data-len="1.7" data-damp="1.0" data-rest="-13" data-link="26"><i class="kr-link"></i><div class="kr-charm kr-tag kr-t2"><b></b></div></div>
           <div class="kr-arm" data-len="0.95" data-damp="1.15" data-rest="38" data-link="46"><i class="kr-link"></i><div class="kr-charm kr-tag kr-t3"><span>PRODUCT DESIGNER</span></div></div>
           <div class="kr-arm" data-len="2.0" data-damp="0.8" data-rest="9" data-link="18"><i class="kr-link"></i><div class="kr-charm kr-word"><s></s><i></i><u></u></div></div>
@@ -2078,7 +2077,6 @@
           const body = build(); body.position.y = -o.link + (o.dy || 0); spin.add(body);
           const c = Object.assign({ pivot, spin, a: o.rest, v: 0, tw: o.twist || 0, tv: 0, held: false }, o); charms.push(c); body.traverse(m => { m.userData.charm = c; });
         }
-        add(() => { const g = new T.Group(), k = 2.15; SH.orca.parts.forEach(p => g.add(new T.Mesh(ext(fromPts(p, k), 0.13, 0.035), [blackGloss, chrome]))); const e = torus(0.075, 0.018); e.position.y = 0.02; g.add(e); return g; }, { rest: -0.34, len: 1.25, damp: 0.9, link: 0.34, z: -0.2, dy: -0.04, twist: 0.3 });
         add(() => new T.Mesh(ext(tagShape, 0.07, 0.014), [frost, frostEdge]), { rest: -0.13, len: 1.7, damp: 1.0, link: 0.26, z: -0.06, dy: 0.17, twist: -0.3 });
         add(() => new T.Mesh(ext(dia, 0.06, 0.02), [brushed, chrome]), { rest: 0.42, len: 0.95, damp: 1.15, link: 0.42, z: 0.08, dy: 0.2, twist: 0.3 });
         add(() => { const g = new T.Group(), k = 3.3; SH.word.parts.forEach(p => g.add(new T.Mesh(ext(fromPts(p, k), 0.3, 0.07), milk))); const rod = new T.Mesh(new T.CylinderGeometry(0.014, 0.014, k * 0.98, 10), chrome); rod.position.set(0, -k / 2, -0.11); g.add(rod); const e = torus(0.07, 0.018); e.position.y = 0.03; g.add(e); return g; }, { rest: 0.1, len: 2.0, damp: 0.8, link: 0.2, z: 0.22, dy: -0.03, twist: -0.2 });
