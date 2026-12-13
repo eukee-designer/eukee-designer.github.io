@@ -852,6 +852,13 @@
 .ct9-toast.on{opacity:1;transform:translate(-50%,0)}
 @media (max-width:900px){.ct9-in{grid-template-columns:1fr}}
 </style>
+<style id="eukee-sol-fade">/* 1차/보강 전환: 겹쳐 내려오지 않고, 사라진 뒤 나타나게 */
+.sp>.l0,.sp .l1{transition:opacity .26s ease!important;transform:none!important}
+[data-sol]:not(.v0) .sp>.l0{opacity:0;transition-delay:0s!important}
+[data-sol]:not(.v0) .sp .l1{opacity:1;transition-delay:.3s!important}
+[data-sol].v0 .sp .l1{opacity:0;pointer-events:none;transition-delay:0s!important}
+[data-sol].v0 .sp>.l0{opacity:1;transition-delay:.3s!important}
+@media (prefers-reduced-motion:reduce){.sp>.l0,.sp .l1{transition:none!important}}</style>
 </head>
 <body>
 
