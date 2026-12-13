@@ -513,7 +513,7 @@
     .keyring .kr-say, .keyring .kr-side { z-index: 2; }
     .keyring .kr-side { position: absolute; top: 46%; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted-on-dark); }
     .keyring .kr-say { position: absolute; left: 0; top: 50%; transform: translateY(-50%); margin: 0; font-size: clamp(17px, 1.7vw, 24px); line-height: 1.6; font-weight: 600; letter-spacing: -.02em; color: var(--fg-on-dark); max-width: 30%; word-break: keep-all; }
-    @media (max-width: 900px) { .keyring .kr-say { top: auto; bottom: 34px; transform: none; max-width: none; left: 0; right: 0; text-align: center; } .keyring .kr-side.r { left: 0; right: 0; text-align: center; top: auto; bottom: 0; } .keyring { padding-bottom: 110px; box-sizing: content-box; } }
+    @media (max-width: 900px) { .keyring .kr-say { top: auto; bottom: 34px; transform: none; max-width: none; left: 0; right: 0; text-align: center; } .keyring .kr-side.r { left: 0; right: 0; text-align: center; top: auto; bottom: 0; } }
     .keyring .kr-side.l { left: 0; } .keyring .kr-side.r { right: 0; text-transform: none; letter-spacing: .04em; }
     .keyring .kr-side.r a { color: inherit; border-bottom: 1px solid currentColor; }
     @media (max-width: 700px) { .keyring .kr-side { top: auto; bottom: 0; } }
@@ -1375,8 +1375,6 @@
         </div>
       </div>
       <div class="keyring" id="keyring" aria-label="Eukee 키링">
-        <p class="kr-say">사용자의 신호를 듣고<br>화면으로 답하는 디자이너입니다.</p>
-        <div class="kr-side r"><a href="mailto:eukee.kr@gmail.com">eukee.kr@gmail.com</a></div>
         <div class="kr-rig" aria-hidden="true">
           <div class="kr-strap"></div>
           <svg class="kr-clasp" viewBox="0 0 54 96"><defs>
@@ -1387,6 +1385,7 @@
             <rect x="22" y="63" width="10" height="5" fill="#70757c"/>
             <circle cx="27" cy="78" r="11" fill="none" stroke="url(#krm)" stroke-width="4.2"/>
           </svg>
+          <div class="kr-arm" data-len="1.25" data-damp="0.9" data-rest="-30" data-link="34"><i class="kr-link"></i><div class="kr-charm kr-orca"><s></s><i></i><u></u></div></div>
           <div class="kr-arm" data-len="1.7" data-damp="1.0" data-rest="-13" data-link="26"><i class="kr-link"></i><div class="kr-charm kr-tag kr-t2"><b></b></div></div>
           <div class="kr-arm" data-len="0.95" data-damp="1.15" data-rest="38" data-link="46"><i class="kr-link"></i><div class="kr-charm kr-tag kr-t3"><span>PRODUCT DESIGNER</span></div></div>
           <div class="kr-arm" data-len="2.0" data-damp="0.8" data-rest="9" data-link="18"><i class="kr-link"></i><div class="kr-charm kr-word"><s></s><i></i><u></u></div></div>
@@ -2077,6 +2076,7 @@
           const body = build(); body.position.y = -o.link + (o.dy || 0); spin.add(body);
           const c = Object.assign({ pivot, spin, a: o.rest, v: 0, tw: o.twist || 0, tv: 0, held: false }, o); charms.push(c); body.traverse(m => { m.userData.charm = c; });
         }
+        add(() => { const g = new T.Group(), k = 2.15; SH.orca.parts.forEach(p => g.add(new T.Mesh(ext(fromPts(p, k), 0.13, 0.035), [blackGloss, chrome]))); const e = torus(0.075, 0.018); e.position.y = 0.02; g.add(e); return g; }, { rest: -0.34, len: 1.25, damp: 0.9, link: 0.34, z: -0.2, dy: -0.04, twist: 0.3 });
         add(() => new T.Mesh(ext(tagShape, 0.07, 0.014), [frost, frostEdge]), { rest: -0.13, len: 1.7, damp: 1.0, link: 0.26, z: -0.06, dy: 0.17, twist: -0.3 });
         add(() => new T.Mesh(ext(dia, 0.06, 0.02), [brushed, chrome]), { rest: 0.42, len: 0.95, damp: 1.15, link: 0.42, z: 0.08, dy: 0.2, twist: 0.3 });
         add(() => { const g = new T.Group(), k = 3.3; SH.word.parts.forEach(p => g.add(new T.Mesh(ext(fromPts(p, k), 0.3, 0.07), milk))); const rod = new T.Mesh(new T.CylinderGeometry(0.014, 0.014, k * 0.98, 10), chrome); rod.position.set(0, -k / 2, -0.11); g.add(rod); const e = torus(0.07, 0.018); e.position.y = 0.03; g.add(e); return g; }, { rest: 0.1, len: 2.0, damp: 0.8, link: 0.2, z: 0.22, dy: -0.03, twist: -0.2 });
